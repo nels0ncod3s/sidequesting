@@ -1,122 +1,44 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import AppProvider from './context/AppProvider'
+import Hero from './components/Hero'
+import QuestDirectory from './components/QuestDirectory'
+import SubmitCallout from './components/SubmitCallout'
+import Footer from './components/Footer'
+import SubmitModal from './components/SubmitModal'
+import DetailModal from './components/DetailModal'
+import RouletteModal from './components/RouletteModal'
+import LogDrawer from './components/LogDrawer'
+import Toast from './components/Toast'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <AppProvider>
+      <div className="min-h-screen flex flex-col">
+        <Hero />
+
+        {/* Soft wave between the hero and the directory */}
+        <div className="relative z-10 w-full overflow-hidden -mt-2 pointer-events-none" aria-hidden="true">
+          <svg className="w-full h-12 sm:h-16 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,24 C360,72 1080,-12 1440,36 L1440,80 L0,80 Z" fill="rgba(132, 204, 22, 0.12)" />
+            <path d="M0,44 C480,4 960,76 1440,32 L1440,80 L0,80 Z" fill="rgba(255, 255, 255, 0.45)" />
+          </svg>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+
+        <main
+          id="directory-section"
+          className="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24"
         >
-          Count is {count}
-        </button>
-      </section>
+          <QuestDirectory />
+          <SubmitCallout />
+        </main>
 
-      <div className="ticks"></div>
+        <Footer />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <SubmitModal />
+        <DetailModal />
+        <RouletteModal />
+        <LogDrawer />
+        <Toast />
+      </div>
+    </AppProvider>
   )
 }
-
-export default App
