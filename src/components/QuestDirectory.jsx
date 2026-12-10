@@ -18,20 +18,15 @@ export default function QuestDirectory() {
   return (
     <>
       {/* Header + controls */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full aero-glass font-mono text-[11px] font-bold uppercase tracking-widest text-grass mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full aero-glass font-mono text-[11px] font-bold uppercase tracking-widest text-grass">
             <span>🌿 NAIJA ANTI-BOREDOM INDEX</span>
             <span>•</span>
             <span>
               {count} QUEST{count === 1 ? '' : 'S'}
             </span>
           </div>
-          <h2 className="font-sans font-extrabold text-3xl sm:text-5xl text-pine tracking-tight leading-none">
-            The 10{' '}
-            <span className="font-serif italic font-normal text-4xl sm:text-6xl text-grass">Nigerian</span>{' '}
-            Sidequests
-          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">

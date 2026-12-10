@@ -1,5 +1,6 @@
 import AppProvider from './context/AppProvider'
 import Hero from './components/Hero'
+import FeaturedQuest from './components/FeaturedQuest'
 import QuestDirectory from './components/QuestDirectory'
 import SubmitCallout from './components/SubmitCallout'
 import Footer from './components/Footer'
@@ -15,17 +16,16 @@ export default function App() {
       <div className="min-h-screen flex flex-col">
         <Hero />
 
-        {/* Soft wave between the hero and the directory */}
-        <div className="relative z-10 w-full overflow-hidden -mt-2 pointer-events-none" aria-hidden="true">
-          <svg className="w-full h-12 sm:h-16 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
-            <path d="M0,24 C360,72 1080,-12 1440,36 L1440,80 L0,80 Z" fill="rgba(132, 204, 22, 0.12)" />
-            <path d="M0,44 C480,4 960,76 1440,32 L1440,80 L0,80 Z" fill="rgba(255, 255, 255, 0.45)" />
-          </svg>
-        </div>
+        <section
+          aria-label="Today's featured sidequest"
+          className="relative z-10 px-3 sm:px-5 pt-10 sm:pt-14"
+        >
+          <FeaturedQuest />
+        </section>
 
         <main
           id="directory-section"
-          className="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24"
+          className="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-24 scroll-mt-4"
         >
           <QuestDirectory />
           <SubmitCallout />
