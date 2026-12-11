@@ -4,7 +4,7 @@ import { AppContext } from './appContext'
 import { loadQuestState, questReducer, saveQuestState } from './questReducer'
 import { BUDGET_OPTIONS, CURATED_QUESTS, DAILY_FEATURED_QUEST } from '../data/quests'
 import { DEFAULT_FILTERS } from '../lib/questFilters'
-import { computePlayerStats } from '../lib/playerStats'
+import { computeQuestLog } from '../lib/questLog'
 
 const TOAST_MS = 2800
 
@@ -36,7 +36,7 @@ export default function AppProvider({ children }) {
   )
 
   const featured = quests.find((q) => q.id === store.featuredId) || quests[0]
-  const stats = useMemo(() => computePlayerStats(quests, store), [quests, store])
+  const questLog = useMemo(() => computeQuestLog(quests, store), [quests, store])
 
   // ---- toast -------------------------------------------------------------
   const showToast = useCallback((message) => {
@@ -87,7 +87,7 @@ export default function AppProvider({ children }) {
       colors: ['#84CC16', '#4B8F29', '#63B8EE', '#FFFFFF'],
       disableForReducedMotion: true,
     })
-    showToast(`Quest Completed! +${quest.xp} XP earned`)
+    showToast('Quest completed!')
   }
 
   const toggleUpvote = (id) => {
@@ -134,7 +134,6 @@ export default function AppProvider({ children }) {
       budget,
       budgetMax: budgetOption ? budgetOption.max : 1000000,
       chaos,
-      xp: 200 + chaos * 50,
       author: handle,
       upvotes: 0, // the author's own upvote is added via upvotedIds
       curatedTop10: false,
@@ -151,7 +150,7 @@ export default function AppProvider({ children }) {
     // Show the new quest straight away: clear pill + search, switch to the full archive.
     setFilters((f) => ({ ...DEFAULT_FILTERS, sortBy: f.sortBy, feedMode: 'all' }))
     closeSubmit()
-    showToast('Published to Nigeria Archive! +200 Contributor XP')
+    showToast('Published to the archive!')
   }
 
   // ---- directory filters -------------------------------------------------
@@ -166,7 +165,7 @@ export default function AppProvider({ children }) {
     store,
     quests,
     featured,
-    stats,
+    questLog,
     filters,
     ui,
     toast,

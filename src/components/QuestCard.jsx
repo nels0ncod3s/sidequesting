@@ -17,11 +17,6 @@ export default function QuestCard({ quest, displayNum }) {
               📍 {quest.city}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold">
-            <span className="px-2.5 py-1 rounded-full bg-[#E8F7DF] text-grass border border-grass/25">
-              +{quest.xp} XP
-            </span>
-          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-pine/75 mb-3">

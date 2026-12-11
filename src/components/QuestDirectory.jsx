@@ -18,18 +18,8 @@ export default function QuestDirectory() {
   return (
     <>
       {/* Header + controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full aero-glass font-mono text-[11px] font-bold uppercase tracking-widest text-grass">
-            <span>🌿 NAIJA ANTI-BOREDOM INDEX</span>
-            <span>•</span>
-            <span>
-              {count} QUEST{count === 1 ? '' : 'S'}
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
+        <div className="contents">
           <div className="inline-flex rounded-2xl aero-glass p-1">
             <button
               type="button"
@@ -75,8 +65,7 @@ export default function QuestDirectory() {
             aria-label="Sort sidequests"
             className="px-3.5 py-2.5 rounded-2xl aero-glass font-mono text-xs font-semibold text-pine focus:outline-none focus:ring-2 focus:ring-meadow cursor-pointer"
           >
-            <option value="featured">Sort: Featured 01–10</option>
-            <option value="xp">Sort: Highest XP</option>
+            <option value="featured">Sort: Featured</option>
             <option value="upvotes">Sort: Most Upvoted ▲</option>
           </select>
         </div>

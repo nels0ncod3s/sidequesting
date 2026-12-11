@@ -6,7 +6,7 @@ export default function Hero() {
       {/* The rounded frame is exactly one screen tall, so the image fills it edge to edge. */}
       <section
         aria-label="Sidequest of the Day"
-        className="hero-rounded-frame relative max-w-[1380px] mx-auto overflow-hidden h-[calc(100svh-1.75rem)] sm:h-[calc(100svh-2.5rem)] min-h-[480px] bg-linear-to-b from-[#55B0EA] via-[#A9DEFF] to-[#74C638]"
+        className="hero-rounded-frame relative max-w-[1380px] mx-auto overflow-hidden h-[72svh] min-h-[440px] max-h-[620px] sm:max-h-none sm:h-[calc(100svh-2.5rem)] sm:min-h-[480px] bg-linear-to-b from-[#55B0EA] via-[#A9DEFF] to-[#74C638]"
       >
         <img
           src={meadowHero}
@@ -14,14 +14,14 @@ export default function Hero() {
           aria-hidden="true"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-[66%_60%] sm:object-center select-none pointer-events-none"
         />
 
-        <div className="relative z-10 h-full flex flex-col items-center justify-start text-center px-6 pt-[11svh] sm:pt-[13svh]">
+        <div className="relative z-10 h-full flex flex-col items-center justify-start text-center px-6 pt-[8svh] sm:pt-[13svh]">
           <p className="font-sans font-bold text-xl sm:text-3xl tracking-tight text-pine/85 mb-2 sm:mb-3">
             escape the routine
           </p>
-          <h1 className="font-serif italic text-[clamp(4rem,14vw,10.5rem)] leading-[0.86] tracking-tight text-pine max-w-5xl drop-shadow-[0_2px_24px_rgba(255,255,255,0.8)]">
+          <h1 className="font-serif italic text-[clamp(4rem,16vw,10.5rem)] leading-[0.86] tracking-tight text-pine max-w-5xl drop-shadow-[0_2px_24px_rgba(255,255,255,0.8)]">
             Sidequest
             <br />
             of the Day

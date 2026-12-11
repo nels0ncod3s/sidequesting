@@ -43,7 +43,7 @@ export default function SubmitModal() {
         <div className="px-6 sm:px-8 py-5 border-b border-pine/10 flex items-center justify-between bg-white/60">
           <div>
             <span className="font-mono text-[10px] font-bold text-grass uppercase tracking-widest block">
-              NEW ENTRY // +200 CONTRIBUTOR XP
+              NEW ENTRY
             </span>
             <h3 className="font-sans font-extrabold text-xl sm:text-2xl text-pine">Add a Nigerian Sidequest</h3>
           </div>

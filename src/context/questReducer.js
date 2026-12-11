@@ -7,7 +7,6 @@ export const initialQuestState = {
   completedIds: [],
   upvotedIds: [],
   checkedRules: {},
-  bonusXp: 0,
 }
 
 const arr = (v) => (Array.isArray(v) ? v : [])
@@ -25,7 +24,6 @@ export function loadQuestState() {
       completedIds: arr(p.completedIds),
       upvotedIds: arr(p.upvotedIds),
       checkedRules: p.checkedRules && typeof p.checkedRules === 'object' ? p.checkedRules : {},
-      bonusXp: Number.isFinite(p.bonusXp) ? p.bonusXp : 0,
     }
   } catch {
     return initialQuestState
@@ -79,7 +77,6 @@ export function questReducer(state, action) {
         ...state,
         communityQuests: [action.quest, ...state.communityQuests],
         upvotedIds: [...state.upvotedIds, action.quest.id], // authors upvote their own quest
-        bonusXp: state.bonusXp + 200,
       }
 
     default:

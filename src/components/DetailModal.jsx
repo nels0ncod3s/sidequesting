@@ -35,8 +35,6 @@ export default function DetailModal() {
               <span>{quest.budget} BUDGET</span>
               <span>•</span>
               <span>CHAOS LVL {quest.chaos}/5</span>
-              <span>•</span>
-              <span className="text-grass font-bold">+{quest.xp} XP</span>
             </div>
             <h3 className="font-sans font-extrabold text-2xl sm:text-3xl text-pine leading-tight">{quest.title}</h3>
           </div>

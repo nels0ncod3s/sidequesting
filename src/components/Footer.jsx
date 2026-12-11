@@ -2,11 +2,10 @@ import { useApp } from '../context/appContext'
 
 // mode: which feed the directory should switch to before applying the pill
 const BROWSE_LINKS = [
-  { label: 'Top 10 curated', pill: 'All 10', mode: 'top10' },
-  { label: 'Lagos', pill: 'Lagos', mode: 'all' },
-  { label: 'Abuja', pill: 'Abuja', mode: 'all' },
-  { label: 'South-South / East', pill: 'South-South / East', mode: 'all' },
+  { label: 'Top 10 curated', pill: 'All', mode: 'top10' },
+  { label: 'All quests', pill: 'All', mode: 'all' },
   { label: 'Under ₦3k', pill: 'Low Budget (Under ₦3k)', mode: 'all' },
+  { label: 'Main character', pill: 'Main Character', mode: 'all' },
   { label: 'Community added', pill: 'Community Added', mode: 'all' },
 ]
 
@@ -17,7 +16,7 @@ const LINK =
   'text-sm text-sky-light/70 hover:text-meadow focus-visible:text-meadow transition-colors cursor-pointer text-left'
 
 export default function Footer() {
-  const { quests, store, stats, openRoulette, openDrawer, openSubmit, selectPill, setFeedMode } = useApp()
+  const { quests, questLog, openRoulette, openDrawer, openSubmit, selectPill, setFeedMode } = useApp()
 
   const communityCount = quests.filter((q) => q.isCommunity).length
 
@@ -52,11 +51,10 @@ export default function Footer() {
                 Small missions for when the usual route gets old.
               </p>
 
-              <dl className="mt-8 grid grid-cols-3 gap-4 max-w-sm">
+              <dl className="mt-8 grid grid-cols-2 gap-4 max-w-xs">
                 {[
                   [quests.length, 'In the archive'],
                   [communityCount, 'From the community'],
-                  [stats.completedQuests.length, 'Done by you'],
                 ].map(([value, label]) => (
                   <div key={label} className="flex flex-col-reverse justify-end gap-1">
                     <dt className="font-mono text-[10px] uppercase tracking-wider text-sky-light/55">
@@ -104,41 +102,39 @@ export default function Footer() {
               </ul>
             </nav>
 
-            {/* Progress */}
+            {/* Quest log */}
             <div className="col-span-2 lg:col-span-3 lg:col-start-10">
               <div className="rounded-3xl bg-white/[0.06] border border-white/10 p-5 sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-light/55 block">
-                      YOUR RANK
-                    </span>
-                    <span className="font-serif italic text-3xl leading-tight">{stats.rank}</span>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-light/55 block">
-                      XP
-                    </span>
-                    <span className="font-mono font-bold text-xl text-meadow">{stats.totalXp}</span>
-                  </div>
-                </div>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-light/55 block">
+                  YOUR QUEST LOG
+                </span>
 
-                <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden mt-4">
-                  <div
-                    className="h-full bg-linear-to-r from-grass to-meadow transition-all duration-500"
-                    style={{ width: `${stats.pct}%` }}
-                  />
+                <div className="grid grid-cols-2 gap-4 mt-3">
+                  <div>
+                    <span className="font-serif italic text-5xl leading-none text-meadow">
+                      {questLog.activeQuests.length}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-sky-light/55 block mt-1">
+                      Active
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-serif italic text-5xl leading-none text-meadow">
+                      {questLog.completedQuests.length}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-sky-light/55 block mt-1">
+                      Completed
+                    </span>
+                  </div>
                 </div>
-                <p className="font-mono text-[11px] text-sky-light/65 mt-2.5">{stats.hint}</p>
 
                 <button
                   type="button"
                   onClick={openDrawer}
-                  className="mt-5 w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-meadow hover:bg-sky-light text-pine font-sans font-bold text-sm transition-colors cursor-pointer active:scale-95"
+                  className="mt-6 w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-meadow hover:bg-sky-light text-pine font-sans font-bold text-sm transition-colors cursor-pointer active:scale-95"
                 >
                   <span>Open quest log</span>
-                  <span className="px-2 py-0.5 rounded-full bg-pine text-white font-mono text-[11px]">
-                    {store.acceptedIds.length} active
-                  </span>
+                  <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>

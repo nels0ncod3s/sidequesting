@@ -2,9 +2,9 @@ import { useApp } from '../context/appContext'
 import CloseButton from './CloseButton'
 
 export default function LogDrawer() {
-  const { ui, stats, closeDrawer, completeQuest } = useApp()
+  const { ui, questLog, closeDrawer, completeQuest } = useApp()
   const open = ui.drawerOpen
-  const { totalXp, rank, pct, hint, activeQuests, completedQuests } = stats
+  const { activeQuests, completedQuests } = questLog
 
   return (
     <>
@@ -19,34 +19,9 @@ export default function LogDrawer() {
       >
         <div className="p-6 border-b border-pine/10 flex items-center justify-between bg-white/60">
           <div>
-            <span className="font-mono text-[10px] font-bold text-grass uppercase tracking-widest block">
-              PLAYER DOSSIER
-            </span>
             <h3 className="font-sans font-extrabold text-2xl text-pine">My Quest Log</h3>
           </div>
           <CloseButton onClick={closeDrawer} />
-        </div>
-
-        {/* Rank & XP */}
-        <div className="p-6 border-b border-pine/10 bg-white/45">
-          <div className="flex items-center justify-between mb-2">
-            <div>
-              <span className="font-mono text-[10px] font-bold text-pine/60 uppercase block">NAIJA RANK</span>
-              <span className="font-serif italic text-3xl text-pine">{rank}</span>
-            </div>
-            <div className="text-right">
-              <span className="font-mono text-[10px] font-bold text-pine/60 uppercase block">TOTAL XP</span>
-              <span className="font-mono font-bold text-xl text-grass">{totalXp} XP</span>
-            </div>
-          </div>
-
-          <div className="w-full h-2.5 rounded-full bg-pine/10 overflow-hidden mt-3">
-            <div
-              className="h-full bg-linear-to-r from-grass to-meadow transition-all duration-500"
-              style={{ width: `${pct}%` }}
-            />
-          </div>
-          <p className="font-mono text-[11px] text-pine/70 mt-2">{hint}</p>
         </div>
 
         {/* Lists */}
@@ -71,7 +46,7 @@ export default function LogDrawer() {
                   >
                     <div className="min-w-0">
                       <span className="font-mono text-[10px] font-bold text-grass block">
-                        📍 {q.city} • +{q.xp} XP
+                        📍 {q.city}
                       </span>
                       <p className="font-sans font-bold text-sm text-pine truncate">{q.title}</p>
                     </div>
@@ -105,7 +80,6 @@ export default function LogDrawer() {
                     className="p-3 rounded-xl bg-white/60 border border-white flex items-center justify-between gap-3"
                   >
                     <span className="text-xs font-semibold text-pine/75 line-through truncate">{q.title}</span>
-                    <span className="font-mono text-[11px] font-bold text-grass shrink-0">+{q.xp} XP</span>
                   </div>
                 ))
               )}

@@ -8,7 +8,7 @@ export default function SubmitCallout() {
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-grass block mb-2">
-            // OPEN NAIJA ARCHIVE • +200 CONTRIBUTOR XP
+            // OPEN NAIJA ARCHIVE
           </span>
           <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-pine tracking-tight leading-tight mb-3">
             Know a hidden spot or street ritual that{' '}
@@ -16,8 +16,7 @@ export default function SubmitCallout() {
           </h3>
           <p className="text-pine/80 text-base leading-relaxed">
             Whether it’s a secret suya joint in Wuse, a ferry shortcut in Lagos, or a hilltop sunset in
-            Jos—add your sidequest to the live archive and earn{' '}
-            <span className="font-mono font-bold text-pine">+200 XP</span> immediately.
+            Jos—add your sidequest to the live archive for everyone to try.
           </p>
         </div>
 

@@ -8,7 +8,7 @@ const TICKS = 15
 const describe = (q, locked = false) => ({
   badge: `📍 ${q.city.toUpperCase()}${locked ? ' // LOCKED IN' : ''}`,
   title: q.title,
-  meta: `${q.category.toUpperCase()} • ${q.budget} • +${q.xp} XP`,
+  meta: `${q.category.toUpperCase()} • ${q.budget}`,
 })
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)]

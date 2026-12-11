@@ -3,7 +3,7 @@ import { useApp } from '../context/appContext'
 const FALLBACK_RULES = [
   'Step outside your usual route and commit to the mission.',
   'Capture one mental snapshot without rushing.',
-  'Mark completed in your Quest Log to claim XP.',
+  'Mark it completed when you are done.',
 ]
 
 const ACCEPT_BASE =
@@ -46,9 +46,6 @@ export default function FeaturedQuest() {
 
         <div className="flex items-center gap-3 font-mono text-xs font-bold text-pine">
           <span>CHAOS LVL {quest.chaos}/5</span>
-          <span className="px-3 py-1 rounded-full bg-meadow/30 text-pine border border-meadow/60">
-            +{quest.xp} XP
-          </span>
           <button
             type="button"
             onClick={cycleFeatured}
@@ -74,13 +71,15 @@ export default function FeaturedQuest() {
               <span>→</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => completeQuest(quest.id)}
-              className="px-5 py-3.5 rounded-2xl bg-[#E8F7DF] hover:bg-meadow/40 text-pine border border-grass/40 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95"
-            >
-              {isCompleted ? 'XP Claimed ✓' : 'Mark Completed ✓'}
-            </button>
+            {!isCompleted && (
+              <button
+                type="button"
+                onClick={() => completeQuest(quest.id)}
+                className="px-5 py-3.5 rounded-2xl bg-[#E8F7DF] hover:bg-meadow/40 text-pine border border-grass/40 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95"
+              >
+                Mark Completed ✓
+              </button>
+            )}
 
             <button
               type="button"
